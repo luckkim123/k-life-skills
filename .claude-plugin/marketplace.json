@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "k-life-skills",
+  "owner": {
+    "name": "luckkim123",
+    "url": "https://github.com/luckkim123"
+  },
+  "description": "한국 생활 일을 Claude Code 로 하는 스킬 모음 — 집 찾기부터.",
+  "plugins": [
+    {
+      "name": "k-life",
+      "source": "./plugins/k-life",
+      "description": "한국 월세 집 찾기(매물 · 실거래 대조 · 통근 시간 · 함정 점검). 훅 · 텔레메트리 · 실행 중 원격 코드 받기 없음.",
+      "license": "MIT",
+      "keywords": ["korea", "korean", "real-estate", "rent", "commute", "월세", "부동산", "통근"]
+    }
+  ]
+}
