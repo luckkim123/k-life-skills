@@ -1,5 +1,28 @@
 # 바뀐 것
 
+## 0.3.0 — 2026-11-30
+
+### Added
+- `k-life:kr-stay-search` 에 여기어때 확인 단계 — 스크립트로 긁지 않고, 에이전트에게 브라우저 도구가 있을 때만 검색 3 ~ 4 쪽 · 상세 8 쪽 안쪽을 사람이 보듯 읽는다. 로그인 · 쿠폰 · 예약 · 결제는 하지 않고, CAPTCHA · 차단이면 우회하지 않고 멈추며, 브라우저 도구가 없으면 "여기어때는 확인 못 함" 과 검색 주소를 사용자에게 건넨다.
+- 모텔 · 게스트하우스 규칙 — 기준 인원 · 추가 요금으로 비교, 성인 3 명 이상이면 성별 구성을 묻고 혼숙 불가 숙소 거르기, 입실 시각 · 입실 전 주차, 차종 확인, "도보" 예약은 주차 불가, 회원가는 "회원가(로그인)" 표시, 두 출처 가격 나란히.
+- `stay_search.py table` 의 입실 칸 — `getStayDetail` 의 `ratePlan.checkInTime`(예 `15:00:00` → `15:00`)을 적고, 값이 없으면 빈칸.
+
+### Changed
+- SKILL.md 의 나가는 곳에 www.yeogi.com(검색어 · 날짜 · 인원, 브라우저 도구가 있을 때만)이 더해졌고, 보고의 출처는 실제로 본 곳만 적는다(여기어때를 읽었으면 표 머리의 "MyRealTrip 만 조회" 줄을 고친다). 주차 · 보고 단계는 6 · 7 단계로 밀렸다.
+- README 의 나가는 곳 · 하지 않는 것, `cockpit/recommend.json` 의 sends · risk, `plugin.json` · `marketplace.json` 의 설명을 맞췄다.
+
+### Verification
+- `python3 plugins/k-life/skills/kr-stay-search/scripts/stay_search.py --self-test` (입실 칸 시험 포함, `self-test ok`)
+- `python3 plugins/k-life/skills/kr-rent-search/scripts/actual_rent.py --self-test`
+- `python3 plugins/k-life/skills/kr-rent-search/scripts/commute_odsay.py --self-test`
+- `ast.parse(feature_version=(3, 9))` 로 `stay_search.py` 문법 확인(3.9 로 실행하지는 않았다)
+- `python3 -m json.tool` 로 `plugin.json` · `marketplace.json` · `cockpit/recommend.json` 확인
+
+### Notes
+- 여기어때 단계는 2026-11-30 운영자가 사이트를 직접 확인한 내용으로 썼고, 스킬이 브라우저로 처음부터 끝까지 돌아 본 적은 아직 없다. 페이지 구조가 바뀌면 "못 읽음" 으로 적게 했다.
+- 스크립트의 표 머리 출처 줄은 여전히 "MyRealTrip 만 조회" 다. 여기어때를 읽었으면 최종 보고에서 에이전트가 고친다.
+- 야놀자는 조회하지 않는다.
+
 ## 0.2.0 — 2026-11-30
 
 ### Added

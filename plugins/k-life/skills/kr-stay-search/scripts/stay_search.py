@@ -416,8 +416,9 @@ def room_rows(detail):
         if key in seen or not price:
             continue
         seen.add(key)
+        ci = re.match(r'\d{1,2}:\d{2}', str(rp.get('checkInTime') or ''))
         rows.append(dict(name=r.get('roomName', ''), beds=beds, price=price, status=rp.get('status'),
-                         free_cancel=bool(r.get('isFreeCancellation'))))
+                         free_cancel=bool(r.get('isFreeCancellation')), checkin=ci.group(0) if ci else ''))
     return rows
 
 
@@ -532,7 +533,7 @@ def fetched_range(data):
 def build_table(data, adults, car, points, walk_from, walk_km):
     m = data['meta']
     pn = list((points or {}).keys())
-    head = ['숙소', '객실(침대)', '방 1박(세금포함)', '1인당', '무료취소'] + [f'{p}까지(직선)' for p in pn] + \
+    head = ['숙소', '객실(침대)', '방 1박(세금포함)', '1인당', '무료취소', '입실'] + [f'{p}까지(직선)' for p in pn] + \
            ['평점', '주차', '예약 링크']
     rows, check_only, walk_only, no_cap = [], [], [], []
     for s in data['stays']:
@@ -561,7 +562,7 @@ def build_table(data, adults, car, points, walk_from, walk_km):
         link = LINK.format(gid=s['gid'], ci=m['check_in'], co=m['check_out'])
         rows.append((room['price'], [cell(s['name'] + mark), cell(f'{room["name"]} ({room["beds"] or "-"})'),
                                      f'{room["price"]:,}원', f'{per_person(room["price"], adults):,}원',
-                                     '가능' if room['free_cancel'] else '불가'] + dist +
+                                     '가능' if room['free_cancel'] else '불가', room.get('checkin') or ''] + dist +
                      [f'{s["score"] or "-"} ({s["reviews"] or 0})', '확인 필요' if car else '-', link]))
     rows.sort(key=lambda x: x[0])
     L = [f'{fetched_range(data)} · {m["check_in"]} ~ {m["check_out"]} · 성인 {adults}명 · 출처 MyRealTrip 만 조회(야놀자 · 여기어때는 조회 안 함)',
@@ -697,6 +698,10 @@ def self_test():
                                                               {'title': '더블 침대 1개 및 싱글 침대 1개'}, {'title': '성인 3명'}],
                               'ratePlan': {'priceDescription': '세금포함 217,328원/박', 'totalPrice': 1, 'status': 'ON_SALE'}}]})
     check(rr[0]['beds'] == '더블 침대 1개 및 싱글 침대 1개' and rr[0]['price'] == 217328, rr)
+    check(rr[0]['checkin'] == '', rr)                                  # checkInTime 없으면 빈칸
+    rr = room_rows({'rooms': [{'roomName': 'y', 'attributes': [],
+                              'ratePlan': {'priceDescription': '세금포함 100,000원/박', 'checkInTime': '15:00:00', 'status': 'ON_SALE'}}]})
+    check(rr[0]['checkin'] == '15:00', rr)
     # --- 도보 전용
     check(is_walkin('트윈 도보전용 (더블/싱글)') and is_walkin('스탠다드 - 도보 전용') and not is_walkin('디럭스 트윈'))
     # --- 지역 거름 (한글 · 영문 · 악센트 · 우편번호 · 광주 혼동)
@@ -836,14 +841,15 @@ def self_test():
     # --- 표
     stay = lambda gid, name, rooms: dict(gid=gid, name=name, grade='4', score='4.3', reviews=10, address='서울', lat=35.16,
                                          lon=129.16, fetched_at='2026-11-30 10:00', rooms=rooms)
-    rm = lambda n, b, p, fc=True: dict(name=n, beds=b, price=p, status='ON_SALE', free_cancel=fc)
+    rm = lambda n, b, p, fc=True, ci='': dict(name=n, beds=b, price=p, status='ON_SALE', free_cancel=fc, checkin=ci)
     data = dict(meta=dict(check_in='2026-06-10', check_out='2026-06-12', adults=3), cap_note='상세 8곳 중 3곳만 채움: 호출 상한',
                 dropped_region=[dict(name='보령호텔', address='충남', fetched_at='2026-11-30 11:00')],
                 soldout=[dict(name='만실호텔', fetched_at='2026-11-30 10:30')], errors=[], stays=[
-                    stay('1', 'A호텔', [rm('디럭스 트윈', '더블 침대 1개 및 싱글 침대 1개', 240000), rm('스탠다드 더블', '더블 침대 1개', 100000)]),
+                    stay('1', 'A호텔', [rm('디럭스 트윈', '더블 침대 1개 및 싱글 침대 1개', 240000, ci='15:00'), rm('스탠다드 더블', '더블 침대 1개', 100000)]),
                     stay('2', 'B호텔', [rm('트윈 도보전용', '더블 침대 1개 및 싱글 침대 1개', 90000)]),
                     stay('3', 'C|호텔\n별관', [rm('디럭스', '퀸 침대 1개 및 소파 1개', 120000)]),
-                    stay('4', 'D호텔', [rm('스탠다드 더블', '더블 침대 1개', 80000)])])
+                    stay('4', 'D호텔', [rm('스탠다드 더블', '더블 침대 1개', 80000)]),
+                    stay('5', 'E호텔', [rm('트리플', '', 150000)])])
     pts = {'해운대해수욕장': dict(place_name='해운대해수욕장', lat=35.1587, lon=129.1604)}
     t = build_table(data, 3, True, pts, '해운대', 1.5)
     check('| A호텔 (도보권 추정) |' in t and '240,000원' in t and '1인당' in t and '방 하나 1박, 세금 포함' in t, t)
@@ -853,6 +859,11 @@ def self_test():
     check('상세 8곳 중 3곳만 채움: 호출 상한' in t and '영업시간' in t and '성인 수를 맞춘' in t)
     row_a = next(ln for ln in t.splitlines() if ln.startswith('| A호텔'))
     check('240,000원' in row_a and '확인 필요' in row_a and 'checkIn=2026-06-10&checkOut=2026-06-12' in row_a)
+    row_e = next(ln for ln in t.splitlines() if ln.startswith('| E호텔'))
+    cells = lambda ln: [c.strip() for c in ln.strip().strip('|').split(' | ')]
+    hdr = next((ln for ln in t.splitlines() if ln.startswith('| 숙소')), None)
+    check(hdr is not None and cells(hdr)[5] == '입실', hdr)
+    check(cells(row_a)[5] == '15:00' and cells(row_e)[5] == '', (row_a, row_e))
     t2 = build_table(data, 3, False, None, None, 1.5)
     check('90,000원' in t2 and '도보 전용 요금만' not in t2)
     # --- 파일 단계 (임시 폴더, 가짜 서버)

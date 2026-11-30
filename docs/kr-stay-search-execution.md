@@ -11,5 +11,10 @@
 | F1 | R1 · R2 지적 고침 | `--self-test` 다시 통과 | 구현자 A | 완료 |
 | T2 | 판 올림: `plugin.json` 0.2.0, `marketplace.json` · `plugin.json` 설명 · 낱말, README(스킬 표 · 나가는 곳 · 시험), `cockpit/recommend.json`, `cockpit/checklist-row.md`, `CHANGELOG.md` 새로 | 두 스킬의 `--self-test` 셋 모두 통과, JSON 둘이 `python3 -m json.tool` 로 읽힘 | 새 구현자 B | 완료 |
 | M | main 에 병합 | 운영자 승인 뒤 | 총괄 | 운영자 승인 대기 |
+| T3 | 0.3.0 스킬 고침: SKILL.md 에 여기어때 확인 단계 · 모텔 규칙, `stay_search.py` 표의 입실 칸(`ratePlan.checkInTime`) | `--self-test` 통과(입실 있음 · 없음 시험), 3.9 문법 파싱 | 구현자 C | 완료 |
+| T4 | 0.3.0 판 올림: `plugin.json` · `marketplace.json` · README · `cockpit/recommend.json` · `CHANGELOG.md` | 스킬 셋의 `--self-test`, JSON 셋이 `python3 -m json.tool` 로 읽힘 | 구현자 C | 완료 |
+| R3 | 0.3.0 명세 준수 검토 — 설계 "0.3.0 고침" 의 규칙이 SKILL.md · 스크립트 어디에 있나 | 빠진 규칙 목록 | 검토자 (C 아님) | 완료 — 고칠 것 없음 |
+| R4 | 0.3.0 코드 품질 검토 | 지적 목록 | 다른 검토자 (C 아님) | 완료 — 시험 두 곳 고침 |
+| M3 | 0.3.0 을 main 에 병합 | 운영자 승인 뒤 | 총괄 | 운영자 승인 대기 |
 
 커밋은 총괄이 검토를 통과한 뒤 브랜치에 만든다. 메시지 꼴은 main 의 것(`kr-stay-search: …`)을 따른다.
