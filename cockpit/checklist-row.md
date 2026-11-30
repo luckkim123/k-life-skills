@@ -4,7 +4,8 @@
 
 | Kind | Name | Path | What it does | What it guards against | Also in | Category | Disposition | Reason |
 |:--|:--|:--|:--|:--|:--|:--|:--|:--|
-| plugin | k-life@k-life-skills | `settings.json enabledPlugins` | 한국 생활 스킬 모음 (첫 스킬: 출근용 월세 집 찾기) | n/a (capability, not a guard) | k-skill real-estate-search · jibsa | K11 pack |  |  |
-| skill | k-life:kr-rent-search | `k-life-skills/k-life/0.1.0/skills/kr-rent-search/SKILL.md` | 한국 월세 집 찾기 — 매물 검색, 실거래 월세 대조, 통근 시간 · 교통비, 미끼 매물 · 근생 · 동명 역 · 내려간 매물 점검 | n/a (capability, not a guard) | k-skill real-estate-search · daangn-realty-search · jibsa | K11 pack |  |  |
+| plugin | k-life@k-life-skills | `settings.json enabledPlugins` | 한국 생활 스킬 모음 (출근용 월세 집 찾기, 국내 숙소 찾기) | n/a (capability, not a guard) | k-skill real-estate-search · jibsa | K11 pack |  |  |
+| skill | k-life:kr-rent-search | `k-life-skills/k-life/0.2.0/skills/kr-rent-search/SKILL.md` | 한국 월세 집 찾기 — 매물 검색, 실거래 월세 대조, 통근 시간 · 교통비, 미끼 매물 · 근생 · 동명 역 · 내려간 매물 점검 | n/a (capability, not a guard) | k-skill real-estate-search · daangn-realty-search · jibsa | K11 pack |  |  |
+| skill | k-life:kr-stay-search | `k-life-skills/k-life/0.2.0/skills/kr-stay-search/SKILL.md` | 한국 국내 숙소 찾기 — 날짜 · 인원 · 주차에 맞는 객실만 남겨 방 1박 · 1인당 가격, 방문지 거리, 침대 구성 수용 판정, 도보 전용 요금 · 지역 밖 숙소 점검 | n/a (capability, not a guard) | k-skill-proxy · MyRealTrip MCP | K11 pack |  |  |
 
 갈래(lane)는 `answer`(조회 · 요약)가 맞고, 표를 엑셀로 건네는 단계는 `document` 다.

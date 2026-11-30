@@ -1,7 +1,7 @@
 {
   "name": "k-life",
-  "description": "한국 월세 집 찾기(매물 · 실거래 대조 · 통근 시간 · 함정 점검). 훅 · 텔레메트리 · 실행 중 원격 코드 받기 없음.",
-  "version": "0.1.0",
+  "description": "한국 생활 일 두 가지: 월세 집 찾기(매물 · 실거래 대조 · 통근 시간 · 함정 점검)와 국내 숙소 찾기(날짜 · 인원 · 주차, 침대 구성으로 수용 판정, 방 · 1인당 가격, 방문지 거리). 훅 · 텔레메트리 · 실행 중 원격 코드 받기 없음.",
+  "version": "0.2.0",
   "author": {
     "name": "luckkim123",
     "url": "https://github.com/luckkim123"
@@ -9,5 +9,5 @@
   "homepage": "https://github.com/luckkim123/k-life-skills",
   "repository": "https://github.com/luckkim123/k-life-skills",
   "license": "MIT",
-  "keywords": ["korea", "korean", "real-estate", "rent", "commute", "월세", "부동산", "통근"]
+  "keywords": ["korea", "korean", "real-estate", "rent", "commute", "lodging", "hotel", "motel", "travel", "월세", "부동산", "통근", "숙소", "호텔", "모텔", "여행"]
 }

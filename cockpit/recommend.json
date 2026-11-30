@@ -5,20 +5,22 @@
   "scope": "edge",
   "part": "K11",
   "job": "korea-living",
-  "note": "스킬 1(kr-rent-search), 훅 0, 텔레메트리 0, 스크립트 2(표준 라이브러리 + curl)",
+  "note": "스킬 2(kr-rent-search · kr-stay-search), 훅 0, 텔레메트리 0, 스크립트 3(표준 라이브러리 + curl)",
   "recommend": {
     "kind": "plugin",
     "install": [
       "`claude plugin marketplace add luckkim123/k-life-skills`",
       "`claude plugin install k-life@k-life-skills`"
     ],
-    "why": "출근용 월세 집 찾기",
-    "locks": "매물 · 실거래 월세 대조 · 통근 시간과 교통비를 한 표로, 미끼 매물 · 근생 · 동명 역 점검",
+    "why": "출근용 월세 집 찾기, 국내 숙소 찾기",
+    "locks": "매물 · 실거래 월세 대조 · 통근 시간과 교통비를 한 표로, 미끼 매물 · 근생 · 동명 역 점검. 숙소는 날짜 · 인원 · 주차에 맞는 객실만 남겨 방 · 1인당 가격과 방문지 거리를 한 표로",
     "sends": [
       "jibsa 를 통해 각 부동산 사이트",
       "k-skill-proxy.nomadamas.org(지역 이름 · 법정동 코드 · 연월)",
-      "api.odsay.com(좌표, 키가 있을 때)"
+      "api.odsay.com(좌표, 키가 있을 때)",
+      "mcp-servers.myrealtrip.com(검색어 · 날짜 · 인원 · 필터)",
+      "k-skill-proxy.nomadamas.org → 카카오 로컬(숙소 방문지 이름)"
     ],
-    "risk": "jibsa CLI 가 따로 필요하다(비공식 API, 개인 조회용). 통근은 ODsay 키가 있어야 실제 경로이고, 키는 등록 IP 에서만 된다. 훅 · 텔레메트리 · 실행 중 원격 코드가 없어 cockpit 이 연 노드에서 꺼 둘 필요가 없다"
+    "risk": "jibsa CLI 가 따로 필요하다(비공식 API, 개인 조회용). 통근은 ODsay 키가 있어야 실제 경로이고, 키는 등록 IP 에서만 된다. 숙소 가격 · 재고는 조회 시점 값이고 마이리얼트립 한 곳만 조회한다. 주차 조건은 응답에 없어 따로 확인해야 한다. 훅 · 텔레메트리 · 실행 중 원격 코드가 없어 cockpit 이 연 노드에서 꺼 둘 필요가 없다"
   }
 }
